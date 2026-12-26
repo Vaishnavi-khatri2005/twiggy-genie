@@ -1,6 +1,11 @@
 # Twiggy + Genie
 
-Full-stack AI-powered food ordering platform built with React + Vite, Node.js 24 + Express 5, SQLite (`node:sqlite`), Official MCP TypeScript SDK (Streamable HTTP), and Gemini / OpenRouter tool calling.
+Full-stack AI-powered food ordering platform built with React + Vite, Node.js 24 + Express 5, SQLite (`node:sqlite`), Official MCP TypeScript SDK (Streamable HTTP), and Gemini (`gemini-3.5-flash-lite`) / OpenRouter tool calling.
+
+- **Live Application**: https://twiggy-genie-1-8ck6.onrender.com
+- **Health Check**: https://twiggy-genie-1-8ck6.onrender.com/api/health
+- **MCP Streamable HTTP Endpoint**: https://twiggy-genie-1-8ck6.onrender.com/mcp
+- **GitHub Repository**: https://github.com/Vaishnavi-khatri2005/twiggy-genie
 
 ## Project Structure
 
