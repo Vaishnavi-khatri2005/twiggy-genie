@@ -5,15 +5,17 @@ import { AppError } from "../errors.js";
 const STATE_CHANGING_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
 
 export function getAllowedOrigins(): Set<string> {
-  return new Set([
+  const origins = [
     config.frontendOrigin,
+    process.env.RENDER_EXTERNAL_URL || "",
     "http://localhost:5173",
     "http://127.0.0.1:5173",
     "http://localhost:4000",
     "http://127.0.0.1:4000",
     "http://localhost:6274", // MCP Inspector default UI origin
     "http://127.0.0.1:6274",
-  ]);
+  ].filter(Boolean);
+  return new Set(origins);
 }
 
 /**
