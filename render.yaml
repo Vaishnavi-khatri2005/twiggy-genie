@@ -1,0 +1,36 @@
+# Render Blueprint for Twiggy + Genie (Docker + Persistent Disk)
+# Note: Persistent Disk requires a Starter plan (~$7/mo + $0.25/GB disk) so the service never sleeps and SQLite persists.
+services:
+  - type: web
+    name: twiggy-genie
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: twiggy-sqlite-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: "4000"
+      - key: DB_PATH
+        value: /data/twiggy.db
+      - key: DATASET_DIR
+        value: /app/dataset/twiggy_genie_v1
+      - key: FRONTEND_DIST_DIR
+        value: /app/genie-frontend/dist
+      - key: COOKIE_SAME_SITE
+        value: lax
+      - key: LLM_PROVIDER
+        value: gemini
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
